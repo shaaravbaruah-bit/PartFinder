@@ -1,0 +1,63 @@
+/* PartFinder HUD theme (teal / caramel / tan / cream). Loaded after the original styles. */
+:root{--bg:#0a1f26;--bg2:#0d2a33;--panel:rgba(16,52,63,.62);--line:rgba(232,197,163,.32);--ink:#FFEEDA;--muted:#a8c1c8;--accent:#C28652;--tan:#E8C5A3;--teal:#1B4C5A}
+body{background:var(--bg) radial-gradient(ellipse at 20% -10%,#14424f 0,transparent 55%)!important;color:var(--ink)!important;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(232,197,163,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(232,197,163,.045) 1px,transparent 1px);background-size:44px 44px}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
+.font-headline,h1,h2,h3{font-family:Rajdhani,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.03em;text-transform:uppercase}
+.font-mono,[class*="label-"],.station-tab,.pf-tag,.pf-chips button,.pf-up{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+h1{color:var(--ink)!important}.pf-underline{color:var(--tan);border-bottom:2px solid var(--accent)}
+header.sticky{background:rgba(8,26,32,.88)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)!important}
+.station-panel{background:linear-gradient(180deg,rgba(13,42,51,.78),rgba(10,31,38,.78))!important;border-bottom:1px solid var(--line)!important}
+#station-shop-floor,#station-loading-bay{background:linear-gradient(180deg,rgba(18,58,70,.8),rgba(12,38,47,.8))!important}
+[class*="text-light"],[class*="text-[#"],.text-light-on-surface{color:var(--ink)!important}
+[class*="variant"],.text-light-on-surface-variant{color:var(--muted)!important}
+.text-light-primary,.text-light-tertiary{color:var(--tan)!important}
+[class*="bg-light-surface"],[class*="bg-white"]{background:var(--panel)!important;backdrop-filter:blur(6px)}
+.bg-light-background{background:transparent!important}
+[class*="border-light"],.border,.border-b{border-color:var(--line)!important}
+.rounded-xl,.rounded-lg,.rounded-2xl,article{border-radius:6px!important}
+article.rounded-xl,article[data-component-id]{border:1px solid var(--line)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 0 28px rgba(194,134,82,.07)!important}
+button,[role=button]{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:4px!important}
+button:hover{border-color:var(--accent)!important}
+.bg-light-primary,.bg-light-primary-container,.profile-save,#profile-save{background:var(--accent)!important;border-color:var(--accent)!important;color:#0a1f26!important;font-weight:600}
+.station-tab{border-color:transparent!important;border-radius:4px!important;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.station-tab.bg-light-primary{background:var(--accent)!important;color:#0a1f26!important}
+nav[aria-label="Workshop stations"]{background:rgba(5,20,25,.7)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+input,select,textarea{background:rgba(4,18,23,.7)!important;border:1px solid var(--line)!important;border-radius:4px!important;color:var(--ink)!important;font-family:"IBM Plex Mono",monospace!important}
+input::placeholder{color:#6f8d95!important}input:focus,select:focus{outline:1px solid var(--accent)!important;border-color:var(--accent)!important}
+.bg-warning-container,.bg-success-container{background:rgba(194,134,82,.16)!important;border:1px solid var(--line)}
+.text-on-warning-container,.text-on-success-container{color:var(--tan)!important}
+.bg-success,.bg-warning{background:var(--accent)!important;color:#0a1f26!important}
+.mechanical-bg{opacity:.1!important}.mechanical-bg .part{color:var(--tan)!important}
+.scroll-bearing{display:none!important}
+.bolt-card{background:linear-gradient(125deg,rgba(27,76,90,.7),rgba(10,31,38,.8))!important;border:1px solid var(--line)!important}
+.bolt-stage{filter:none!important;width:150px;height:160px;flex:0 0 150px}
+dialog,.profile-dialog{background:#0c2830!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:0 30px 90px #000a!important}
+dialog::backdrop{background:rgba(3,12,16,.78)!important}
+.profile-grid label,.profile-note,.profile-order small{color:var(--muted)!important}
+.profile-order,.vendor-fav{background:rgba(27,76,90,.35)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.profile-trigger{background:rgba(5,20,25,.7)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.profile-trigger .avatar{background:var(--accent)!important;color:#0a1f26}
+/* part picker */
+.pf-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;backdrop-filter:blur(6px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--accent)}
+.pf-card::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.pf-card::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.pf-view{position:relative;min-height:250px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1d5a6a 0,#0b252d 70%)}
+.pf-view::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(232,197,163,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(232,197,163,.08) 1px,transparent 1px);background-size:28px 28px}
+.pf-view::after{content:"3D // PART SCAN";position:absolute;left:12px;top:10px;font:500 11px "IBM Plex Mono",monospace;color:var(--tan);letter-spacing:.14em}
+.pf-view canvas{position:relative;z-index:1}
+.pf-view img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;background:#0a1f26}
+.pf-info h2{font-size:32px;margin:8px 0 2px}.pf-info p{font-size:13px;color:var(--muted);margin:0 0 8px;font-family:"IBM Plex Mono",monospace}
+.pf-info b{color:var(--tan);font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pf-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:3px 8px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pf-chips button{padding:7px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;gap:8px;align-items:center}
+.pf-chips button i{width:7px;height:7px;background:var(--c);display:inline-block;transform:rotate(45deg)}
+.pf-chips button[aria-pressed=true]{background:var(--accent)!important;color:#0a1f26!important;border-color:var(--accent)!important}
+.pf-up{display:inline-block;cursor:pointer;font-size:12px;border:1px dashed var(--line);border-radius:3px;padding:7px 12px;color:var(--tan);letter-spacing:.06em}
+@media(max-width:760px){.pf-card{grid-template-columns:1fr}.pf-view{min-height:210px}}
+.profile-head{display:flex!important;align-items:center;gap:14px;background:linear-gradient(120deg,#14424f,#0c2830)!important;border-bottom:1px solid var(--line)!important}
+.profile-bolt{width:104px;height:104px;flex:none}.profile-head #profile-close{margin-left:auto}
+#pf-gear-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.pf-logo-gear{transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

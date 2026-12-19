@@ -1,0 +1,1592 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PartFinder Workshop — Bolt Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#4B4F52',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#777D82',
+        'light-on-primary-container': '#F4FFFD',
+        'light-secondary': '#AEB3B7',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9DCDE',
+        'light-on-secondary-container': '#30383D',
+        'light-tertiary': '#555B60',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#858B90',
+        'light-on-tertiary-container': '#FCFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E5E5E5',
+        'light-on-background': '#252729',
+        'light-surface': '#F2F2F2',
+        'light-surface-dim': '#D1D3D4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBECEC',
+        'light-surface-container': '#DCDDDE',
+        'light-surface-container-high': '#CFD1D2',
+        'light-surface-container-highest': '#C3C6C8',
+        'light-on-surface': '#252729',
+        'light-surface-variant': '#D6D8D9',
+        'light-on-surface-variant': '#55595C',
+        'light-outline': '#777B7E',
+        'light-outline-variant': '#C5C7C8',
+        'light-inverse-surface': '#383B3D',
+        'light-inverse-on-surface': '#F2F2F2',
+        'light-inverse-primary': '#C2C5C7',
+        'dark-primary': '#C2C5C7',
+        'dark-on-primary': '#292C2E',
+        'dark-primary-container': '#62676B',
+        'dark-on-primary-container': '#FFFAF9',
+        'dark-secondary': '#C2C5C7',
+        'dark-on-secondary': '#292C2E',
+        'dark-secondary-container': '#45494C',
+        'dark-on-secondary-container': '#D3D5D6',
+        'dark-tertiary': '#A2C9FF',
+        'dark-on-tertiary': '#00315B',
+        'dark-tertiary-container': '#0076CE',
+        'dark-on-tertiary-container': '#FCFBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#202224',
+        'dark-on-background': '#ECEDEE',
+        'dark-surface': '#202224',
+        'dark-surface-dim': '#202224',
+        'dark-surface-bright': '#3C4043',
+        'dark-surface-container-lowest': '#17191A',
+        'dark-surface-container-low': '#272A2C',
+        'dark-surface-container': '#303336',
+        'dark-surface-container-high': '#393D40',
+        'dark-surface-container-highest': '#424649',
+        'dark-on-surface': '#ECEDEE',
+        'dark-surface-variant': '#555A5E',
+        'dark-on-surface-variant': '#D4D7D9',
+        'dark-outline': '#A2A6A9',
+        'dark-outline-variant': '#555A5E',
+        'dark-inverse-surface': '#ECEDEE',
+        'dark-inverse-on-surface': '#383B3D',
+        'dark-inverse-primary': '#555B60',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Unbounded"', 'sans-serif'],
+        'headline': ['"Unbounded"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .gear-spin {
+      animation: spin-slow 24s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .gear-spin-reverse {
+      animation: spin-reverse 32s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gear-spin, .gear-spin-reverse { animation: none; }
+    }
+    dialog::backdrop {
+      background-color: rgba(17, 38, 37, 0.58);
+    }
+
+    /* PartFinder / Bolt — cool industrial steel palette */
+    body { background:#E5E5E5; color:#252729; }
+    .bg-light-primary { background-color:#4B4F52 !important; }
+    .text-light-primary { color:#4B4F52 !important; }
+    .bg-light-primary-container { background-color:#777D82 !important; }
+    .text-light-on-primary-container { color:#FFFFFF !important; }
+    .bg-light-tertiary { background-color:#555B60 !important; }
+    .text-light-tertiary { color:#555B60 !important; }
+    .border-light-outline-variant { border-color:#C5C7C8 !important; }
+    .bg-light-background { background-color:#E5E5E5 !important; }
+    .bg-light-surface { background-color:#F2F2F2 !important; }
+    .bg-light-surface-container { background-color:#DCDDDE !important; }
+    .bg-light-surface-container-low { background-color:#EBECEC !important; }
+    .bg-light-surface-container-high { background-color:#CFD1D2 !important; }
+    .text-light-on-surface { color:#252729 !important; }
+    .text-light-on-surface-variant { color:#55595C !important; }
+    .bolt-card { background:linear-gradient(125deg,#D8DADB 0%,#F2F3F4 65%,#E1E2E3 100%); border:1px solid #BEC1C3; }
+    .bolt-stage { filter:grayscale(.38) saturate(.65); }
+    .bolt-stage:after { background:#4B4F5222; }
+    .profile-trigger { background:#DCDDDE;border-color:#C5C7C8;color:#333638; }
+    .profile-trigger .avatar { background:#4B4F52; }
+    .profile-dialog { border-color:#C5C7C8;color:#252729;box-shadow:0 24px 80px #20282e30; }
+    .profile-dialog::backdrop { background:rgba(24,31,36,.62); }
+    .profile-head { background:linear-gradient(120deg,#DCDDDE,#F0F0F0);border-bottom-color:#C3C6C8; }
+    .profile-grid label { color:#55595C; }
+    .profile-grid input { border-color:#C5C7C8;color:#252729; }
+    .profile-order { border-color:#CBD1D5;background:#F7F8F9; }
+    .profile-order small,.profile-note { color:#707477; }
+    .profile-save { background:#4B4F52;color:white;border-color:#4B4F52; }
+    .vendor-fav { border-color:#C5C7C8;color:#4B4F52;background:#E8E9EA; }
+    .mechanical-bg { position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.25; }
+    .mechanical-bg .part { position:absolute;display:block;color:#5D6266;filter:drop-shadow(0 12px 12px #30343718); }
+    .mechanical-bg .part svg { width:100%;height:100%;display:block; }
+    .mechanical-bg .gear-a { width:190px;height:190px;top:12%;left:-58px;animation:part-drift-a 38s linear infinite; }
+    .mechanical-bg .gear-b { width:120px;height:120px;right:7%;top:18%;animation:part-drift-b 31s linear infinite; }
+    /* The hero bearing is scroll-driven: it travels from the upper background into the foreground. */
+    .mechanical-bg .bearing { display:none; }
+    .scroll-bearing { position:fixed;z-index:20;pointer-events:none;top:10vh;right:8vw;width:clamp(112px,15vw,210px);aspect-ratio:1;opacity:.52;color:#5D6266;filter:drop-shadow(0 22px 24px #20242738);transform:translate3d(var(--bearing-x,0),var(--bearing-y,0),0) scale(var(--bearing-scale,.72)) rotate(var(--bearing-rotation,0deg));transform-origin:center;will-change:transform,opacity; }
+    .scroll-bearing svg {width:100%;height:100%;display:block;overflow:visible;}
+    .scroll-bearing .race {fill:url(#steelGradient);stroke:#555A5E;stroke-width:2.2;}
+    .scroll-bearing .race-inner {fill:#D3D5D6;stroke:#555A5E;stroke-width:2;}
+    .scroll-bearing .ball {fill:#777D82;stroke:#414649;stroke-width:1.5;}
+    .scroll-bearing .detail {fill:none;stroke:#eef1f2;stroke-width:2;opacity:.9;}
+    .mechanical-bg .bolt-one { width:76px;height:76px;left:20%;bottom:9%;animation:part-float 17s ease-in-out infinite; }
+    .mechanical-bg .nut-one { width:88px;height:88px;right:24%;top:56%;animation:part-drift-b 28s linear infinite reverse; }
+    .mechanical-bg .washer { width:105px;height:105px;left:48%;top:7%;animation:part-float 21s ease-in-out infinite; }
+    @keyframes part-drift-a { from{transform:translate3d(0,0,0) rotate(0deg)} to{transform:translate3d(34px,-22px,0) rotate(360deg)} }
+    @keyframes part-drift-b { from{transform:translate3d(0,0,0) rotate(360deg)} to{transform:translate3d(-26px,30px,0) rotate(0deg)} }
+    @keyframes part-float { 0%,100%{transform:translate3d(0,0,0) rotate(-12deg)} 50%{transform:translate3d(16px,-24px,0) rotate(12deg)} }
+    .relative.min-h-\[1024px\] { isolation:isolate; }
+    .relative.min-h-\[1024px\] > :not(.mechanical-bg) { position:relative;z-index:1; }
+    @media(prefers-reduced-motion:reduce) { .mechanical-bg .part {animation:none !important;} }
+    @media(max-width:760px) {
+      .bolt-card { align-items:flex-start !important; }
+      .bolt-stage { width:120px;height:130px;flex-basis:120px;margin-right:-8px; }
+      .profile-grid { grid-template-columns:1fr; }
+      .profile-head,.profile-body { padding-left:18px;padding-right:18px; }
+      .profile-trigger .profile-trigger-text { display:none; }
+    }
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style id="partfinder-monochrome-finish">
+:root{color-scheme:light}
+body{background:#e5e5e5!important;color:#252729!important}
+button,[role="button"],.bg-light-primary,.profile-save{background-color:#55595c!important;border-color:#55595c!important}
+.text-light-primary,.text-light-tertiary{color:#4b4f52!important}
+.bg-light-background{background:#e5e5e5!important}.bg-light-surface{background:#f2f2f2!important}
+.bg-light-surface-container{background:#dcdede!important}.bg-light-surface-container-low{background:#ebebeb!important}
+.bg-light-surface-container-high{background:#cfd1d2!important}
+.border-light-outline-variant{border-color:#c2c5c7!important}
+.mechanical-bg{opacity:.32!important}.mechanical-bg .part,.scroll-bearing{color:#555b60!important}
+.scroll-bearing{filter:grayscale(1) drop-shadow(0 22px 24px #20242738)!important}
+.bolt-card{background:linear-gradient(125deg,#d5d7d8 0%,#eeeeee 65%,#dfe1e2 100%)!important;border-color:#bfc2c4!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pf-jelly.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="relative min-h-[1024px] overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mechanical-bg" aria-hidden="true">
+      <span class="part gear-a"><svg viewBox="0 0 120 120" fill="none"><path d="M49 5h22l4 13 10 4 11-7 16 16-7 11 4 10 13 4v22l-13 4-4 10 7 11-16 16-11-7-10 4-4 13H49l-4-13-10-4-11 7L8 103l7-11-4-10L-2 78V56l13-4 4-10-7-11L24 15l11 7 10-4L49 5Z" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="67" r="25" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="67" r="10" stroke="currentColor" stroke-width="3"/></svg></span>
+      <span class="part gear-b"><svg viewBox="0 0 100 100" fill="none"><path d="M42 3h16l4 12 9 4 10-6 11 11-6 10 4 9 12 4v16l-12 4-4 9 6 10-11 11-10-6-9 4-4 12H42l-4-12-9-4-10 6L8 86l6-10-4-9-12-4V47l12-4 4-9-6-10 11-11 10 6 9-4 4-12Z" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="55" r="20" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="55" r="7" stroke="currentColor" stroke-width="3"/></svg></span>
+      <span class="part bearing"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="49" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="34" stroke="currentColor" stroke-width="3" stroke-dasharray="5 5"/><circle cx="60" cy="60" r="18" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="8" fill="currentColor"/></svg></span>
+      <span class="part bolt-one"><svg viewBox="0 0 80 80" fill="none"><path d="M25 8h30l17 17v30L55 72H25L8 55V25L25 8Z" fill="#AEB6BB" fill-opacity=".28" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="40" r="15" stroke="currentColor" stroke-width="4"/><path d="M31 40h18" stroke="currentColor" stroke-width="4"/></svg></span>
+      <span class="part nut-one"><svg viewBox="0 0 90 90" fill="none"><path d="M26 5h38l21 21v38L64 85H26L5 64V26L26 5Z" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="45" r="18" stroke="currentColor" stroke-width="5"/><circle cx="45" cy="45" r="7" fill="currentColor"/></svg></span>
+      <span class="part washer"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="4"/></svg></span>
+    </div>
+    <div class="scroll-bearing" id="scroll-bearing" aria-hidden="true">
+      <svg viewBox="0 0 220 220" role="presentation">
+        <defs><linearGradient id="steelGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8f8"/><stop offset=".48" stop-color="#aeb7bd"/><stop offset="1" stop-color="#707c84"/></linearGradient><radialGradient id="bearingFace"><stop offset="0" stop-color="#eef0f1"/><stop offset=".7" stop-color="#c4cbd0"/><stop offset="1" stop-color="#89949b"/></radialGradient></defs>
+        <circle cx="110" cy="110" r="101" fill="url(#bearingFace)" stroke="#56616a" stroke-width="4"/>
+        <circle cx="110" cy="110" r="88" class="race"/>
+        <circle cx="110" cy="110" r="70" fill="#7b878e" stroke="#4e5961" stroke-width="3"/>
+        <circle cx="110" cy="110" r="54" fill="#d9dee1" stroke="#56616a" stroke-width="3"/>
+        <g id="bearing-balls">
+          <circle class="ball" cx="110" cy="42" r="10"/><circle class="ball" cx="158" cy="62" r="10"/><circle class="ball" cx="178" cy="110" r="10"/><circle class="ball" cx="158" cy="158" r="10"/><circle class="ball" cx="110" cy="178" r="10"/><circle class="ball" cx="62" cy="158" r="10"/><circle class="ball" cx="42" cy="110" r="10"/><circle class="ball" cx="62" cy="62" r="10"/>
+        </g>
+        <circle cx="110" cy="110" r="37" class="race-inner"/><circle cx="110" cy="110" r="23" fill="#707c84" stroke="#4b565e" stroke-width="3"/><circle cx="110" cy="110" r="13" fill="#e7eaec" stroke="#65717a" stroke-width="2"/>
+        <circle cx="110" cy="110" r="94" class="detail" stroke-dasharray="3 9"/>
+        <path d="M110 15v9M205 110h-9M110 205v-9M15 110h9" stroke="#f7f8f8" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <!-- Top App Shell & 5-Station Pill Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <g class="gear-spin">
+                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"></path>
+                <path d="M10.5 2h3l.5 2.5h-4zM10.5 19.5h3l.5 2.5h-4zM2 10.5v3l2.5.5v-4zM19.5 10.5v3l2.5.5v-4zM4.5 5.9l2.1-2.1 2.1 1.5-2.1 2.1zM15.3 16.7l2.1-2.1 2.1 1.5-2.1 2.1zM18.1 4.5l2.1 2.1-1.5 2.1-2.1-2.1zM7.3 15.3l2.1 2.1-1.5 2.1-2.1-2.1z"></path>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">PartFinder</span>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                <span id="api-status-badge" data-design-text-token="label-sm">Connecting API • MIDC Hingna</span>
+              </span>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Local factory spare-part broadcast</p>
+          </div>
+        </div>
+
+        <!-- 5-Station Pill Nav -->
+        <nav aria-label="Workshop stations" class="flex items-center gap-gutter-xs bg-light-surface-container p-1.5 rounded-full border border-light-outline-variant overflow-x-auto max-w-full">
+          <button type="button" data-station-tab="counter" class="station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">Counter</span>
+          </button>
+          <button type="button" data-station-tab="shop-floor" class="station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cell_tower</span>
+            <span data-design-text-token="label-lg">Shop floor</span>
+            <span id="nav-badge-shop-floor" class="hidden inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-sm tabular-nums">0</span>
+          </button>
+          <button type="button" data-station-tab="workbench" class="station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handyman</span>
+            <span data-design-text-token="label-lg">Workbench</span>
+            <span id="nav-badge-workbench" class="hidden inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-success text-on-success font-mono text-mono-sm tabular-nums">0</span>
+          </button>
+          <button type="button" data-station-tab="loading-bay" class="station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg">Loading bay</span>
+          </button>
+          <button type="button" data-station-tab="returns-desk" class="station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_return</span>
+            <span data-design-text-token="label-lg">Returns desk</span>
+          </button>
+          <button type="button" id="metrics-open" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Trust &amp; metrics</span>
+          </button>
+        </nav>
+        <button type="button" id="profile-open" class="profile-trigger" aria-label="Open factory profile">
+          <span class="avatar" id="profile-avatar">FA</span><span class="profile-trigger-text">Factory account</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workshop Stage (5 Full-Width Sections) -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: COUNTER                                        -->
+      <!-- ========================================================= -->
+      <section id="station-counter" class="station-panel scroll-mt-24 bg-light-surface py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">precision_manufacturing</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Station 1 • Counter</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Pick the part.<br>We'll hunt it down.</h1><button type="button" id="swap-part-btn" hidden></button><span id="swap-part-label" hidden>Bearing</span>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Ask nearby MIDC Hingna factories, dealers, and repair shops in one tap. Shops reply on WhatsApp or SMS with no app install—you only pay once the right part lands at your gate.
+              </p>
+            </div>
+
+            <div id="pf-picker"></div>
+            <!-- Request Form Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs md:col-span-2">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Part number or description</span>
+                  <input id="input-part-spec" type="text" value="6205-2Z SKF Deep Groove Ball Bearing" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fuzzy-matched across paper registers &amp; dealer stock</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Quantity needed</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-mono text-title-md">-</button>
+                    <input id="input-qty" type="number" min="1" value="12" inputmode="numeric" class="w-full text-center rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                    <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-mono text-title-md">+</button>
+                  </div>
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Line downtime cost (₹/hr)</span>
+                  <div class="relative flex items-center">
+                    <span class="absolute left-3 font-mono text-mono-md text-light-on-surface-variant" aria-hidden="true">₹</span>
+                    <input id="input-downtime-rate" type="number" min="500" step="500" value="18500" inputmode="numeric" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-8 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Factory gate &amp; urgency</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                    <input id="input-location" type="text" value="Plot J-14, MIDC Hingna" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <select id="input-urgency" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <option value="2">Line stopped — Need under 2 hrs</option>
+                      <option value="6">Same shift — Need under 6 hrs</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-lg text-light-tertiary" aria-hidden="true">shield</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Escrow hold: ₹0 risk if wrong part arrives</span>
+                </div>
+                <button type="button" id="btn-ask-shops" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cell_tower</span>
+                  <span data-design-text-token="label-lg">Ask nearby shops</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right column: Downtime Pain & How Waves Work -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cost of waiting</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container" data-design-text-token="mono-sm">48-hr distributor wait</span>
+              </div>
+              <p class="font-headline text-display-lg-mobile text-light-error tabular-nums" id="counter-downtime-preview" data-design-text-token="display-lg-mobile">₹8,88,000</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Estimated production loss if this line stays idle for a 2-day out-of-area shipment. Target handover with PartFinder: <strong class="text-light-on-surface">under 2 hours</strong>.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">How the broadcast works</h2>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0">1</span>
+                  <div>
+                    <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Wave 1 pings nearest 5 shops</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No spam—only the closest 5 relevant stores get a WhatsApp/SMS request link.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-sm flex items-center justify-center shrink-0">2</span>
+                  <div>
+                    <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Auto-widens after 10 sim-mins</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">If nobody has stock in Wave 1, Wave 2 expands to 7 km across MIDC Hingna.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="w-6 h-6 rounded-full bg-success text-on-success font-mono text-mono-sm flex items-center justify-center shrink-0">3</span>
+                  <div>
+                    <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Escrow + Wrong-part return</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Payment is held until gate inspection. Wrong parts trigger instant return &amp; re-broadcast.</p>
+                  </div>
+                </li>
+              </ul>
+            </article>
+            <article class="bolt-card rounded-xl p-gutter-md flex items-center justify-between gap-gutter-sm overflow-hidden">
+              <div class="bolt-card-copy">
+                <span class="inline-flex items-center gap-1 rounded-full px-2 py-1 bg-white/70 text-[#4B4F52] font-body text-label-sm">✦ YOUR WORKSHOP ASSISTANT</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-2">Meet Bolt.</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Your little mechanical helper. I keep your factory profile, favourite suppliers and order history close by.</p>
+                <button type="button" id="bolt-profile-open" class="mt-3 px-4 py-2 rounded-full bg-light-primary text-white font-body text-label-sm">Open my workspace →</button>
+              </div>
+              <div id="bolt-stage" class="bolt-stage" role="img" aria-label="Bolt, an animated mechanical workshop assistant"></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: SHOP FLOOR                                     -->
+      <!-- ========================================================= -->
+      <section id="station-shop-floor" class="station-panel scroll-mt-24 bg-light-surface-container-low py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">cell_tower</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Station 2 • Shop floor</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Nearby shops get pinged in waves</h2>
+          </div>
+
+          <!-- Wave Broadcast Status Bar -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">radar</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" id="wave-status-title" data-design-text-token="headline-md">Ready to broadcast • MIDC Hingna</h3>
+                  <span id="wave-sim-clock" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface tabular-nums" data-design-text-token="mono-sm">00 sim-mins elapsed</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" id="wave-status-desc" data-design-text-token="body-md">
+                  Post a request at the Counter to ping nearby shops (<span id="shop-floor-req-summary" class="font-mono text-light-on-surface">No active broadcast</span>)
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" id="btn-trigger-wave2" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fast_forward</span>
+                <span data-design-text-token="label-lg">Widen to Wave 2 now</span>
+              </button>
+              <button type="button" id="btn-go-workbench" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Jump to Workbench</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shop Grid -->
+          <div id="shop-floor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: WORKBENCH                                      -->
+      <!-- ========================================================= -->
+      <section id="station-workbench" class="station-panel scroll-mt-24 bg-light-surface-container py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">handyman</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Station 3 • Workbench</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Compare offers &amp; lock escrow</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Compare verified MIDC Hingna quotes by ETA, genuine-part guarantee, and trust score. Payment stays in escrow until gate inspection.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sort by:</span>
+              <button type="button" id="sort-eta-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">Fastest ETA</button>
+              <button type="button" id="sort-price-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">Lowest Price</button>
+            </div>
+          </div>
+
+          <div id="workbench-empty" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">hourglass_top</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Waiting for shop replies</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Post a request at the Counter or widen to Wave 2 on the Shop floor to receive live quotes.
+            </p>
+            <button type="button" data-goto="shop-floor" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">Go to Shop floor</button>
+          </div>
+
+          <div id="workbench-offers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: LOADING BAY                                    -->
+      <!-- ========================================================= -->
+      <section id="station-loading-bay" class="station-panel scroll-mt-24 bg-light-surface-container-high py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">local_shipping</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Station 4 • Loading bay</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Delivery tracking &amp; gate inspection</h2>
+          </div>
+
+          <div id="loading-bay-empty" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">No active delivery at the bay</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Confirm a vendor quote on the Workbench to lock escrow and dispatch your part.
+            </p>
+            <button type="button" data-goto="workbench" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">Go to Workbench</button>
+          </div>
+
+          <div id="loading-bay-active" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm mb-gutter-xs" id="bay-order-id">REQ-HINGNA-204</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" id="bay-vendor-name" data-design-text-token="headline-md">Vidarbha Industrial Spares</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" id="bay-part-line" data-design-text-token="body-md">12 × 6205-2Z SKF Deep Groove Ball Bearing</p>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" id="bay-escrow-badge">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span>
+                    <span id="bay-escrow-amount" class="tabular-nums">₹3,840 in Escrow</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3-Step Delivery Tracker -->
+              <div class="grid grid-cols-3 gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                <div id="step-dispatched" class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-primary font-body text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+                    <span>Dispatched</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Packed at store</span>
+                </div>
+                <div id="step-enroute" class="flex flex-col gap-gutter-xs opacity-45">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface font-body text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">two_wheeler</span>
+                    <span>En route</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" id="bay-eta-text">ETA 35 mins</span>
+                </div>
+                <div id="step-delivered" class="flex flex-col gap-gutter-xs opacity-45">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface font-body text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                    <span>At factory gate</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Ready to inspect</span>
+                </div>
+              </div>
+
+              <div id="bay-advance-wrap" class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Simulate rider progress to test gate inspection:</p>
+                <button type="button" id="btn-advance-delivery" class="px-gutter-lg py-gutter-sm rounded-full bg-light-tertiary text-light-on-tertiary font-body text-label-lg hover:bg-light-tertiary-container">Advance delivery</button>
+              </div>
+
+              <!-- Gate Inspection Actions (shown once delivered) -->
+              <div id="bay-inspection-wrap" hidden class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <h4 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Gate inspection — Verify part before releasing payment</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Check stamp, bore size, and seal condition. Releasing payment closes the request; reporting a wrong part opens the Returns desk at ₹0 cost to you.</p>
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <button type="button" id="btn-right-part" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-md rounded-full bg-success text-on-success font-body text-label-lg hover:opacity-95">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-lg">Right part — release payment</span>
+                  </button>
+                  <button type="button" id="btn-wrong-part" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-md rounded-full bg-light-error text-light-on-error font-body text-label-lg hover:opacity-95">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">report_problem</span>
+                    <span data-design-text-token="label-lg">Wrong part — return</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Downtime Saved Summary Card -->
+            <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Downtime saved</h3>
+                <span id="bay-complete-badge" class="hidden px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Handover Complete</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="bg-success-container rounded-lg p-gutter-md border border-light-outline-variant">
+                  <span class="font-body text-label-sm text-on-success-container" data-design-text-token="label-sm">Hours saved vs 48h wait</span>
+                  <p id="bay-hours-saved" class="font-headline text-headline-md text-on-success-container tabular-nums mt-gutter-xs">47.4 hrs</p>
+                </div>
+                <div class="bg-success-container rounded-lg p-gutter-md border border-light-outline-variant">
+                  <span class="font-body text-label-sm text-on-success-container" data-design-text-token="label-sm">Downtime cost saved</span>
+                  <p id="bay-rupees-saved" class="font-headline text-headline-md text-on-success-container tabular-nums mt-gutter-xs">₹8,77,208</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" id="bay-escrow-note" data-design-text-token="body-md">
+                Payment is held safely in escrow until you tap &#34;Right part&#34; after physical inspection.
+              </p>
+              <button type="button" id="btn-new-request-bay" hidden class="self-start px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">Start another request</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 5: RETURNS DESK                                   -->
+      <!-- ========================================================= -->
+      <section id="station-returns-desk" class="station-panel scroll-mt-24 bg-light-surface-variant py-section">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">assignment_return</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Station 5 • Returns desk</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Wrong part? Instant return &amp; re-broadcast</h2>
+          </div>
+
+          <div id="returns-empty" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">verified_user</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">No active returns</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              If a delivered part is the wrong spec, bore size, or non-genuine, tap &#34;Wrong part&#34; in the Loading bay to freeze escrow and open a return ticket here.
+            </p>
+          </div>
+
+          <article id="returns-active" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm max-w-3xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-mono text-mono-sm mb-gutter-xs" id="return-code-badge">RET-MH31-4092</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Returns desk — Escrow frozen</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" id="return-vendor-summary" data-design-text-token="body-md">Returned to Nagpur Precision Spares • ₹3,840 escrow frozen (₹0 charged)</p>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Vendor Trust -0.6★</span>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Reason for return</span>
+              <select id="return-reason-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option>Wrong part number / bore mismatch</option>
+                <option>Suspected counterfeit / missing OEM stamp</option>
+                <option>Damaged seal or corroded housing</option>
+                <option>Short quantity delivered</option>
+              </select>
+            </label>
+
+            <div id="return-actions-row" class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" id="btn-find-another-shop" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Find another shop (skip this vendor)</span>
+              </button>
+              <button type="button" id="btn-refund-escrow" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-high">
+                <span data-design-text-token="label-lg">Refund escrow to factory</span>
+              </button>
+            </div>
+
+            <div id="return-refund-done" hidden class="p-gutter-md rounded-lg bg-success-container text-on-success-container flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-body text-label-lg" data-design-text-token="label-lg">Escrow refunded in full</p>
+                <p class="font-body text-body-md" data-design-text-token="body-md">The vendor has been docked 0.6 trust points and pickup of the wrong part is scheduled.</p>
+              </div>
+              <button type="button" id="btn-reset-after-refund" class="px-gutter-md py-gutter-sm rounded-full bg-success text-on-success font-body text-label-lg">New request</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title">
+    <div class="profile-head"><div id="profile-bolt" class="profile-bolt" role="img" aria-label="Bolt, your workshop mascot"></div>
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[#4B4F52]">PARTFINDER WORKSPACE</div>
+        <h2 id="profile-title" class="font-headline text-xl mt-2">Factory profile & orders</h2>
+        <p class="font-body text-sm text-[#55595C] mt-1">Bolt keeps your workshop details and procurement history handy.</p>
+      </div>
+      <button type="button" id="profile-close" class="w-9 h-9 rounded-full bg-white border border-[#C5C7C8] text-xl">×</button>
+    </div>
+    <div class="profile-body">
+      <div class="profile-grid">
+        <label>Contact person<input id="profile-name" placeholder="Factory manager"></label>
+        <label>Factory / business<input id="profile-factory" placeholder="Your manufacturing unit"></label>
+        <label>Delivery address<input id="profile-location" placeholder="Factory gate / plot"></label>
+        <label>Email address<input id="profile-email" type="email" placeholder="name@company.com"></label>
+        <label>Phone number<input id="profile-phone" type="tel" placeholder="+91 ..."></label>
+        <label>GSTIN (optional)<input id="profile-gstin" placeholder="GST identification number"></label>
+      </div>
+      <div class="profile-section-title"><span>Order history</span><span id="profile-order-count" class="font-mono text-xs text-[#718780]">0 orders</span></div>
+      <div id="profile-orders" class="profile-order-list">
+        <div class="rounded-xl bg-[#F3F7F4] border border-[#CBD1D5] p-4 text-sm text-[#718780]">Your confirmed demo orders will appear here.</div>
+      </div>
+      <div class="profile-section-title"><span>Saved suppliers</span><span id="profile-fav-count" class="font-mono text-xs text-[#718780]">0 saved</span></div>
+      <div id="profile-favourites" class="flex flex-wrap gap-2 text-sm text-[#55595C]">No saved suppliers yet. Save a shop from the Shop floor.</div>
+      <div class="profile-actions">
+        <button type="button" id="profile-clear-history" class="profile-action-btn">Clear order history</button>
+        <button type="button" id="profile-save" class="profile-action-btn profile-save">Save factory profile</button>
+      </div>
+      <p class="profile-note">Connected to PartFinder SQLite backend: factory profile, saved suppliers, vendor quotes, escrow and order history are persisted on the server.</p>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- VENDOR ONE-TAP REPLY MODAL (Simulated WhatsApp/SMS Link)  -->
+  <!-- ========================================================= -->
+  <dialog id="vendor-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="vendor-modal-title" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-md w-full shadow-xl text-light-on-surface">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm mb-gutter-xs">WhatsApp / SMS One-Tap Link • No Login</span>
+        <h2 id="vendor-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Shop Name</h2>
+      </div>
+      <button type="button" id="vendor-modal-close" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-mono text-mono-sm text-light-on-surface" id="vendor-modal-rfq">Request: 12 × 6205-2Z Bearing, needed &lt; 2 hrs at Plot J-14, MIDC Hingna. Reply if you can supply.</p>
+        <p class="font-body text-label-sm text-light-on-surface-variant mt-gutter-xs">Not a confirmed order until buyer accepts your quote.</p>
+        <div id="vendor-modal-link-wrap" hidden class="mt-gutter-sm pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Live one-tap vendor URL:</span>
+          <a id="vendor-modal-link" href="#" target="_blank" rel="noopener" class="font-mono text-mono-sm underline text-light-primary">Open reply page →</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">Unit price (₹)</span>
+          <input id="vendor-modal-price" type="number" value="310" class="w-full rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface">ETA (mins)</span>
+          <input id="vendor-modal-eta" type="number" value="35" class="w-full rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md tabular-nums">
+        </label>
+      </div>
+    </div>
+
+    <footer class="grid grid-cols-3 gap-gutter-sm">
+      <button type="button" id="vendor-reply-have" class="px-gutter-sm py-gutter-sm rounded-full bg-success text-on-success font-body text-label-lg">Have it</button>
+      <button type="button" id="vendor-reply-arrange" class="px-gutter-sm py-gutter-sm rounded-full bg-light-tertiary text-light-on-tertiary font-body text-label-lg">Can arrange</button>
+      <button type="button" id="vendor-reply-no" class="px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-body text-label-lg">No stock</button>
+    </footer>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- VENDOR TRUST & PROCUREMENT METRICS DIALOG                 -->
+  <!-- ========================================================= -->
+  <dialog id="metrics-dialog" class="profile-dialog max-w-4xl w-full p-gutter-lg" aria-labelledby="metrics-title">
+    <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-light-on-surface-variant">MIDC HINGNA • LIVE BACKEND TELEMETRY</div>
+        <h2 id="metrics-title" class="font-headline text-headline-md mt-1">Vendor trust &amp; procurement metrics</h2>
+      </div>
+      <button type="button" id="metrics-close" aria-label="Close metrics" class="w-9 h-9 rounded-full border border-light-outline-variant text-xl">×</button>
+    </div>
+    <div class="mt-gutter-md flex flex-col gap-gutter-lg">
+      <div id="metrics-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm"></div>
+      <div>
+        <h3 class="font-headline text-title-md mb-gutter-sm">MIDC Hingna Vendor Trust Leaderboard</h3>
+        <div id="metrics-leaderboard" class="flex flex-col gap-gutter-xs max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      let PARTS = [
+        { type: 'Bearing', spec: '6205-2Z SKF Deep Groove Ball Bearing', basePrice: 320 },
+        { type: 'Sensor', spec: 'Omron E2E-X5ME1 Inductive Proximity Sensor', basePrice: 1450 },
+        { type: 'Belt', spec: 'Fenner SPZ 1250 Wedge V-Belt', basePrice: 480 },
+        { type: 'Valve', spec: 'Festo 5/2 Solenoid Valve MFH-5-1/4', basePrice: 2850 },
+        { type: 'Gear', spec: 'Module 2 Steel Spur Gear, 40T, 20mm Bore', basePrice: 760 },
+        { type: 'Bolt', spec: 'M12 x 60 Hex Bolt Grade 8.8 (Zinc)', basePrice: 45 },
+        { type: 'Spring', spec: 'SS Compression Spring 40mm x 12mm', basePrice: 120 }
+      ];
+
+      let state = {
+        partIdx: 0,
+        qty: 12,
+        downtimeRate: 18500,
+        location: 'Plot J-14, MIDC Hingna',
+        activeStation: 'counter',
+        request: null,
+        wave: 1,
+        simMins: 0,
+        timerId: null,
+        pollId: null,
+        vendors: [],
+        sortBy: 'eta',
+        selectedVendorId: null,
+        deliveryStep: 0,
+        returnInfo: null,
+        modalVendorId: null,
+        favourites: []
+      };
+
+      let orderHistory = [];
+      let factoryProfile = { name: '', factory: '', location: 'Plot J-14, MIDC Hingna', email: '', phone: '', gstin: '' };
+
+      const $ = (id) => document.getElementById(id);
+
+      function formatINR(num) {
+        return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[c]));
+      }
+
+      async function api(url, options = {}) {
+        const res = await fetch(url, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        return data;
+      }
+
+      function setApiBadge(online, text) {
+        const badge = $('api-status-badge');
+        if (!badge) return;
+        badge.textContent = text || (online ? 'Live SQLite • MIDC Hingna' : 'Offline • MIDC Hingna');
+      }
+
+      function applyServerState(data) {
+        if (Array.isArray(data.parts) && data.parts.length) {
+          PARTS = data.parts;
+          window.PF_PARTS = PARTS;
+        }
+        if (data.profile) factoryProfile = data.profile;
+        if (Array.isArray(data.vendors)) state.vendors = data.vendors;
+        if (Array.isArray(data.favourites)) state.favourites = data.favourites;
+        if (Array.isArray(data.orders)) orderHistory = data.orders;
+
+        if ('request' in data || 'activeRequest' in data) {
+          const req = 'request' in data ? data.request : data.activeRequest;
+          state.request = req;
+          if (req) {
+            state.qty = req.qty;
+            state.downtimeRate = req.downtimeRate;
+            state.location = req.location;
+            state.wave = req.wave;
+            state.simMins = req.simMins;
+            state.selectedVendorId = req.selectedVendorId;
+            state.deliveryStep = req.deliveryStep;
+            $('input-qty').value = req.qty;
+            $('input-downtime-rate').value = req.downtimeRate;
+            $('input-location').value = req.location;
+            $('input-part-spec').value = req.partSpec;
+          } else {
+            state.wave = 1;
+            state.simMins = 0;
+            state.selectedVendorId = null;
+            state.deliveryStep = 0;
+          }
+        }
+
+        if ('activeReturn' in data) {
+          state.returnInfo = data.activeReturn;
+        }
+
+        syncHeaderAndProfile();
+        updateCounterPreview();
+        renderShopFloorHeader();
+        renderShopFloor();
+        renderWorkbench();
+        renderLoadingBay();
+        renderReturnsDesk();
+        renderProfileOrders();
+      }
+
+      function syncHeaderAndProfile() {
+        if (!state.request && factoryProfile.location) {
+          $('input-location').value = factoryProfile.location;
+          state.location = factoryProfile.location;
+        }
+        const initials = (factoryProfile.name || factoryProfile.factory || 'FA')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((s) => s[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase();
+        $('profile-avatar').textContent = initials || 'FA';
+      }
+
+      function renderShopFloorHeader() {
+        const req = state.request;
+        if (!req) {
+          $('wave-status-title').textContent = 'Ready to broadcast • MIDC Hingna';
+          $('wave-sim-clock').textContent = '00 sim-mins elapsed';
+          $('shop-floor-req-summary').textContent = 'No active broadcast';
+          $('btn-trigger-wave2').classList.add('hidden');
+          return;
+        }
+        $('shop-floor-req-summary').textContent = `${req.qty} × ${req.partSpec} (${req.id})`;
+        $('wave-sim-clock').textContent = `${String(state.simMins).padStart(2, '0')} sim-mins elapsed`;
+        if (state.wave === 1) {
+          $('wave-status-title').textContent = 'Wave 1 active • Pinging nearest 5 shops (2.8 km)';
+          $('btn-trigger-wave2').classList.remove('hidden');
+        } else {
+          $('wave-status-title').textContent = 'Wave 2 active • Radius widened to 7 km';
+          $('btn-trigger-wave2').classList.add('hidden');
+        }
+      }
+
+      function renderProfileOrders() {
+        $('profile-order-count').textContent = `${orderHistory.length} order${orderHistory.length === 1 ? '' : 's'}`;
+        $('profile-orders').innerHTML = orderHistory.length ? orderHistory.map((o) => `
+          <div class="profile-order">
+            <div>
+              <strong>${escapeHtml(o.part)}</strong>
+              <small>${escapeHtml(o.id)} · ${escapeHtml(o.date)}<br>${escapeHtml(String(o.qty))} pcs · ${escapeHtml(o.vendor)}</small>
+            </div>
+            <div class="text-right">
+              <strong>${formatINR(o.total)}</strong>
+              <small>${escapeHtml(o.status)}</small>
+            </div>
+          </div>`).join('') : '<div class="rounded-xl bg-[#F3F7F4] border border-[#CBD1D5] p-4 text-sm text-[#718780]">No confirmed orders yet. Complete a handover to build your order history.</div>';
+        const favs = state.favourites.map((id) => state.vendors.find((v) => v.id === id)).filter(Boolean);
+        $('profile-fav-count').textContent = `${favs.length} saved`;
+        $('profile-favourites').innerHTML = favs.length ? favs.map((v) => `<span class="rounded-full border border-[#C5C7C8] bg-[#F3F8F5] px-3 py-2">${escapeHtml(v.name)}</span>`).join('') : 'No saved suppliers yet. Save a shop from the Shop floor.';
+      }
+
+      function openProfile() {
+        ['name', 'factory', 'location', 'email', 'phone', 'gstin'].forEach((key) => {
+          $('profile-' + key).value = factoryProfile[key] || '';
+        });
+        syncHeaderAndProfile();
+        renderProfileOrders();
+        $('profile-dialog').showModal();
+      }
+
+      async function saveProfile() {
+        const payload = {};
+        ['name', 'factory', 'location', 'email', 'phone', 'gstin'].forEach((key) => {
+          payload[key] = $('profile-' + key).value.trim();
+        });
+        try {
+          const data = await api('/api/profile', { method: 'PUT', body: JSON.stringify(payload) });
+          factoryProfile = data.profile;
+          if (factoryProfile.location) $('input-location').value = factoryProfile.location;
+          syncHeaderAndProfile();
+          $('profile-dialog').close();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function openMetrics() {
+        try {
+          const data = await api('/api/metrics');
+          $('metrics-kpis').innerHTML = `
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="font-body text-label-sm text-light-on-surface-variant">Total RFQs</div>
+              <div class="font-headline text-headline-md mt-1 tabular-nums">${data.totalRequests}</div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="font-body text-label-sm text-light-on-surface-variant">Completed Handovers</div>
+              <div class="font-headline text-headline-md mt-1 tabular-nums">${data.completedOrders}</div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="font-body text-label-sm text-light-on-surface-variant">Downtime Saved</div>
+              <div class="font-headline text-headline-md mt-1 tabular-nums">${Number(data.totalHoursSaved || 0).toFixed(1)} hrs</div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="font-body text-label-sm text-light-on-surface-variant">Cost Avoided</div>
+              <div class="font-headline text-headline-md mt-1 tabular-nums">${formatINR(data.totalRupeesSaved)}</div>
+            </div>
+          `;
+          $('metrics-leaderboard').innerHTML = (data.vendorLeaderboard || []).map((v, idx) => `
+            <div class="profile-order flex items-center justify-between gap-gutter-sm">
+              <div>
+                <strong>#${idx + 1} ${escapeHtml(v.name)}</strong>
+                <small>${escapeHtml(v.area)} · ${v.distKm} km · ${escapeHtml(v.delivery)}${v.gst ? ' · GST' : ''}${v.genuine ? ' · OEM' : ''}</small>
+              </div>
+              <div class="text-right font-mono text-mono-sm">
+                <strong>${Number(v.trust).toFixed(1)} ★</strong>
+                <small>${v.handovers} handovers · ${v.returnCount} returns</small>
+              </div>
+            </div>
+          `).join('');
+          $('metrics-dialog').showModal();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function switchStation(station, shouldScroll) {
+        state.activeStation = station;
+        document.querySelectorAll('.station-tab').forEach((btn) => {
+          const active = btn.dataset.stationTab === station;
+          btn.className = active
+            ? 'station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change bg-light-primary text-light-on-primary'
+            : 'station-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change text-light-on-surface hover:bg-light-surface-container-high';
+        });
+        if (station === 'workbench') renderWorkbench();
+        if (station === 'loading-bay') renderLoadingBay();
+        if (station === 'returns-desk') renderReturnsDesk();
+        if (shouldScroll !== false) {
+          const target = $('station-' + station);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function updateCounterPreview() {
+        const rate = Number($('input-downtime-rate').value) || 18500;
+        state.downtimeRate = rate;
+        $('counter-downtime-preview').textContent = formatINR(rate * 48);
+      }
+
+      function updateNavBadges() {
+        const pinged = state.vendors.filter((v) => !v.excluded && v.status !== 'idle').length;
+        const offers = state.vendors.filter((v) => !v.excluded && (v.status === 'have' || v.status === 'arrange')).length;
+
+        const sfBadge = $('nav-badge-shop-floor');
+        sfBadge.textContent = pinged;
+        sfBadge.classList.toggle('hidden', pinged === 0);
+
+        const wbBadge = $('nav-badge-workbench');
+        wbBadge.textContent = offers;
+        wbBadge.classList.toggle('hidden', offers === 0);
+
+        $('btn-go-workbench').classList.toggle('hidden', offers === 0);
+      }
+
+      function stopBroadcastTimers() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function ensurePolling() {
+        if (state.pollId) clearInterval(state.pollId);
+        state.pollId = setInterval(async () => {
+          if (!state.request || !['broadcasting', 'quoted'].includes(state.request.status)) return;
+          try {
+            const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}`);
+            state.vendors = data.vendors;
+            state.request = data.request;
+            renderShopFloorHeader();
+            renderShopFloor();
+            if (state.activeStation === 'workbench') renderWorkbench();
+          } catch {
+            // Silent retry on next poll tick.
+          }
+        }, 2500);
+      }
+
+      function startWaveSimulationLoop(requestId) {
+        stopBroadcastTimers();
+        state.timerId = setInterval(async () => {
+          if (!state.request || state.request.id !== requestId || state.wave !== 1) {
+            stopBroadcastTimers();
+            return;
+          }
+          state.simMins += 2;
+          $('wave-sim-clock').textContent = `${String(state.simMins).padStart(2, '0')} sim-mins elapsed`;
+
+          if (state.simMins === 4) {
+            try {
+              const data = await api(`/api/requests/${encodeURIComponent(requestId)}/wave1-complete`, {
+                method: 'POST',
+                body: JSON.stringify({ simMins: state.simMins })
+              });
+              applyServerState(data);
+            } catch {
+              // Ignore transient error.
+            }
+          }
+          if (state.simMins >= 10) {
+            stopBroadcastTimers();
+            await triggerWave2();
+          }
+        }, 1000);
+      }
+
+      async function startBroadcast() {
+        stopBroadcastTimers();
+        const part = PARTS[state.partIdx] || PARTS[0];
+        const payload = {
+          partType: part.type,
+          partSpec: $('input-part-spec').value.trim() || part.spec,
+          basePrice: part.basePrice,
+          qty: Math.max(1, Number($('input-qty').value) || 12),
+          downtimeRate: Math.max(500, Number($('input-downtime-rate').value) || 18500),
+          location: $('input-location').value.trim() || 'Plot J-14, MIDC Hingna',
+          urgencyHours: Number($('input-urgency').value) || 2,
+          photoUrl: window.PF_UPLOADED_PHOTO_URL || null
+        };
+
+        try {
+          const data = await api('/api/requests', { method: 'POST', body: JSON.stringify(payload) });
+          applyServerState({ ...data, activeReturn: null });
+          switchStation('shop-floor');
+          startWaveSimulationLoop(data.request.id);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function triggerWave2() {
+        if (!state.request) return;
+        stopBroadcastTimers();
+        try {
+          const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/wave2`, { method: 'POST' });
+          applyServerState(data);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function renderShopFloor() {
+        updateNavBadges();
+        const grid = $('shop-floor-grid');
+        grid.innerHTML = state.vendors.map((v) => {
+          let pillClass = 'bg-light-surface-container text-light-on-surface-variant';
+          let pillText = 'Standby (Wave 2)';
+          if (v.excluded) {
+            pillClass = 'bg-light-error-container text-light-on-error-container';
+            pillText = 'Excluded (Wrong part)';
+          } else if (v.status === 'pinged') {
+            pillClass = 'bg-warning-container text-on-warning-container';
+            pillText = 'Pinged via WhatsApp...';
+          } else if (v.status === 'no') {
+            pillClass = 'bg-light-surface-container text-light-on-surface-variant';
+            pillText = 'Replied: No stock';
+          } else if (v.status === 'have') {
+            pillClass = 'bg-success-container text-on-success-container';
+            pillText = `Have it • ${formatINR(v.price)}/pc`;
+          } else if (v.status === 'arrange') {
+            pillClass = 'bg-light-surface-variant text-light-on-surface';
+            pillText = `Can arrange • ${formatINR(v.price)}/pc`;
+          } else if (!state.request) {
+            pillText = v.wave === 1 ? 'Wave 1 ready (≤ 2.8 km)' : 'Wave 2 standby (≤ 7 km)';
+          }
+
+          return `
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md ${v.excluded ? 'opacity-55' : ''}">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-headline text-title-md text-light-on-surface">${escapeHtml(v.name)}</h3>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">${escapeHtml(v.area)} • ${v.distKm} km • Wave ${v.wave}</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface">${Number(v.trust).toFixed(1)} ★</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs mt-gutter-xs">
+                  <span class="px-gutter-sm py-0.5 rounded-full font-body text-label-sm ${pillClass}">${pillText}</span>
+                  ${v.gst ? '<span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm">GST Verified</span>' : ''}
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">${v.handovers} handovers</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-fav-vendor="${escapeHtml(v.id)}" class="vendor-fav" aria-label="Save supplier">${state.favourites.includes(v.id) ? '★ Saved' : '☆ Save'}</button>
+                  <button type="button" data-vendor-view="${escapeHtml(v.id)}" ${v.excluded || !state.request ? 'disabled' : ''} class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-sm hover:bg-light-surface-container-high disabled:opacity-40">Vendor view</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-vendor-view]').forEach((btn) => {
+          btn.addEventListener('click', () => openVendorModal(btn.dataset.vendorView));
+        });
+        grid.querySelectorAll('[data-fav-vendor]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            try {
+              const data = await api(`/api/favourites/${encodeURIComponent(btn.dataset.favVendor)}/toggle`, { method: 'POST' });
+              state.favourites = data.favourites;
+              renderShopFloor();
+              renderProfileOrders();
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+        });
+      }
+
+      function openVendorModal(vendorId) {
+        if (!state.request) return;
+        const v = state.vendors.find((item) => item.id === vendorId);
+        if (!v) return;
+        state.modalVendorId = vendorId;
+        $('vendor-modal-title').textContent = v.name;
+        $('vendor-modal-rfq').textContent = `Request (${state.request.id}): ${state.qty} × ${state.request.partSpec}, needed < ${state.request.urgencyHours} hrs at ${state.location}. Reply if you can supply.`;
+        $('vendor-modal-price').value = v.price || state.request.basePrice || PARTS[state.partIdx].basePrice;
+        $('vendor-modal-eta').value = v.eta || v.defaultEta || 40;
+        const linkWrap = $('vendor-modal-link-wrap');
+        const linkEl = $('vendor-modal-link');
+        if (linkWrap && linkEl) {
+          linkWrap.hidden = false;
+          linkEl.href = `/vendor-reply/${encodeURIComponent(state.request.id)}/${encodeURIComponent(v.id)}`;
+        }
+        $('vendor-modal').showModal();
+      }
+
+      async function submitVendorReply(replyType) {
+        if (!state.request || !state.modalVendorId) return;
+        try {
+          const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/reply`, {
+            method: 'POST',
+            body: JSON.stringify({
+              vendorId: state.modalVendorId,
+              status: replyType,
+              price: Number($('vendor-modal-price').value) || state.request.basePrice,
+              eta: Number($('vendor-modal-eta').value) || 40
+            })
+          });
+          $('vendor-modal').close();
+          applyServerState(data);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function renderWorkbench() {
+        const offers = state.vendors.filter((v) => !v.excluded && (v.status === 'have' || v.status === 'arrange'));
+        $('workbench-empty').hidden = offers.length > 0;
+        const grid = $('workbench-offers-grid');
+        grid.innerHTML = '';
+        if (offers.length === 0) return;
+
+        const sorted = [...offers].sort((a, b) => state.sortBy === 'eta' ? a.eta - b.eta : a.price - b.price);
+        grid.innerHTML = sorted.map((v) => {
+          const total = v.price * state.qty;
+          return `
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-light-on-surface">${escapeHtml(v.name)}</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">${v.distKm} km • ${escapeHtml(v.delivery)}</p>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-sm tabular-nums">${v.eta} min ETA</span>
+                </div>
+
+                <div class="flex flex-wrap gap-gutter-xs">
+                  ${v.gst ? '<span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">GST Verified</span>' : ''}
+                  ${v.genuine ? '<span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Genuine OEM Flag</span>' : ''}
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">${Number(v.trust).toFixed(1)} ★ (${v.handovers})</span>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex items-baseline justify-between mt-gutter-xs">
+                  <span class="font-body text-body-md text-light-on-surface-variant">${state.qty} pcs × ${formatINR(v.price)}</span>
+                  <span class="font-headline text-headline-md text-light-on-surface tabular-nums">${formatINR(total)}</span>
+                </div>
+              </div>
+
+              <button type="button" data-confirm-vendor="${escapeHtml(v.id)}" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                Confirm &amp; hold ${formatINR(total)}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-confirm-vendor]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!state.request) return;
+            stopBroadcastTimers();
+            try {
+              const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/confirm`, {
+                method: 'POST',
+                body: JSON.stringify({ vendorId: btn.dataset.confirmVendor })
+              });
+              applyServerState(data);
+              switchStation('loading-bay');
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+        });
+      }
+
+      function renderLoadingBay() {
+        const v = state.vendors.find((item) => item.id === state.selectedVendorId);
+        const show = !!(state.request && v);
+        $('loading-bay-empty').hidden = show;
+        $('loading-bay-active').hidden = !show;
+        if (!show) return;
+
+        const total = state.request.escrowAmount || v.price * state.qty;
+        const hoursTaken = (v.eta || 35) / 60;
+        const hoursSaved = state.request.hoursSaved || Math.max(0.5, 48 - hoursTaken);
+        const rupeesSaved = state.request.rupeesSaved || hoursSaved * state.downtimeRate;
+
+        $('bay-order-id').textContent = state.request.id;
+        $('bay-vendor-name').textContent = v.name;
+        $('bay-part-line').textContent = `${state.qty} × ${state.request.partSpec} • ${v.delivery}`;
+        $('bay-escrow-amount').textContent = state.deliveryStep === 3 ? `${formatINR(total)} Released` : `${formatINR(total)} in Escrow`;
+        $('bay-eta-text').textContent = `ETA ${v.eta || 35} mins`;
+        $('bay-hours-saved').textContent = `${Number(hoursSaved).toFixed(1)} hrs`;
+        $('bay-rupees-saved').textContent = formatINR(rupeesSaved);
+
+        $('step-enroute').classList.toggle('opacity-45', state.deliveryStep < 1);
+        $('step-delivered').classList.toggle('opacity-45', state.deliveryStep < 2);
+        $('bay-advance-wrap').hidden = state.deliveryStep >= 2;
+        $('bay-inspection-wrap').hidden = state.deliveryStep !== 2;
+        $('bay-complete-badge').classList.toggle('hidden', state.deliveryStep !== 3);
+        $('btn-new-request-bay').hidden = state.deliveryStep !== 3;
+      }
+
+      function renderReturnsDesk() {
+        const r = state.returnInfo;
+        $('returns-empty').hidden = !!r;
+        $('returns-active').hidden = !r;
+        if (!r) return;
+        $('return-code-badge').textContent = r.code;
+        $('return-vendor-summary').textContent = `Returned to ${r.vendorName} • ${formatINR(r.amount)} escrow frozen (₹0 charged)`;
+        if (r.reason) $('return-reason-select').value = r.reason;
+        $('return-actions-row').hidden = r.refunded;
+        $('return-refund-done').hidden = !r.refunded;
+      }
+
+      // Part selection hooks used by pf-jelly.js
+      const selectPart = (i) => {
+        state.partIdx = i;
+        const p = PARTS[i] || PARTS[0];
+        const lbl = $('swap-part-label');
+        if (lbl) lbl.textContent = p.type;
+        $('input-part-spec').value = p.spec;
+      };
+      window.PF_PARTS = PARTS;
+      window.pfSelectPart = selectPart;
+      const swapBtn = $('swap-part-btn');
+      if (swapBtn) swapBtn.addEventListener('click', () => selectPart((state.partIdx + 1) % PARTS.length));
+
+      $('qty-minus').addEventListener('click', () => {
+        $('input-qty').value = Math.max(1, (Number($('input-qty').value) || 1) - 1);
+      });
+      $('qty-plus').addEventListener('click', () => {
+        $('input-qty').value = (Number($('input-qty').value) || 1) + 1;
+      });
+      $('input-downtime-rate').addEventListener('input', updateCounterPreview);
+
+      document.querySelectorAll('.station-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchStation(btn.dataset.stationTab));
+      });
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => switchStation(btn.dataset.goto));
+      });
+
+      $('btn-ask-shops').addEventListener('click', startBroadcast);
+      $('btn-trigger-wave2').addEventListener('click', triggerWave2);
+      $('btn-go-workbench').addEventListener('click', () => switchStation('workbench'));
+
+      $('sort-eta-btn').addEventListener('click', () => {
+        state.sortBy = 'eta';
+        $('sort-eta-btn').className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm';
+        $('sort-price-btn').className = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm';
+        renderWorkbench();
+      });
+      $('sort-price-btn').addEventListener('click', () => {
+        state.sortBy = 'price';
+        $('sort-price-btn').className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm';
+        $('sort-eta-btn').className = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm';
+        renderWorkbench();
+      });
+
+      $('btn-advance-delivery').addEventListener('click', async () => {
+        if (!state.request) return;
+        try {
+          const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/delivery/advance`, { method: 'POST' });
+          applyServerState(data);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('btn-right-part').addEventListener('click', async () => {
+        if (!state.request) return;
+        try {
+          const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/inspect/approve`, { method: 'POST' });
+          applyServerState(data);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('btn-wrong-part').addEventListener('click', async () => {
+        if (!state.request) return;
+        try {
+          const data = await api(`/api/requests/${encodeURIComponent(state.request.id)}/inspect/reject`, {
+            method: 'POST',
+            body: JSON.stringify({ reason: $('return-reason-select').value })
+          });
+          applyServerState(data);
+          switchStation('returns-desk');
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('btn-find-another-shop').addEventListener('click', async () => {
+        if (!state.returnInfo) return;
+        try {
+          const data = await api(`/api/returns/${encodeURIComponent(state.returnInfo.code)}/rebroadcast`, {
+            method: 'POST',
+            body: JSON.stringify({ reason: $('return-reason-select').value })
+          });
+          applyServerState(data);
+          switchStation('shop-floor');
+          startWaveSimulationLoop(data.request.id);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('btn-refund-escrow').addEventListener('click', async () => {
+        if (!state.returnInfo) return;
+        try {
+          const data = await api(`/api/returns/${encodeURIComponent(state.returnInfo.code)}/refund`, {
+            method: 'POST',
+            body: JSON.stringify({ reason: $('return-reason-select').value })
+          });
+          applyServerState(data);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      async function resetAll() {
+        stopBroadcastTimers();
+        try {
+          const data = await api('/api/requests/reset', { method: 'POST' });
+          applyServerState(data);
+          switchStation('counter');
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      $('btn-new-request-bay').addEventListener('click', resetAll);
+      $('btn-reset-after-refund').addEventListener('click', resetAll);
+
+      $('profile-open').addEventListener('click', openProfile);
+      $('bolt-profile-open').addEventListener('click', openProfile);
+      $('profile-close').addEventListener('click', () => $('profile-dialog').close());
+      $('profile-save').addEventListener('click', saveProfile);
+      $('profile-clear-history').addEventListener('click', async () => {
+        try {
+          const data = await api('/api/orders', { method: 'DELETE' });
+          orderHistory = data.orders;
+          renderProfileOrders();
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('metrics-open').addEventListener('click', openMetrics);
+      $('metrics-close').addEventListener('click', () => $('metrics-dialog').close());
+
+      $('vendor-modal-close').addEventListener('click', () => $('vendor-modal').close());
+      $('vendor-reply-have').addEventListener('click', () => submitVendorReply('have'));
+      $('vendor-reply-arrange').addEventListener('click', () => submitVendorReply('arrange'));
+      $('vendor-reply-no').addEventListener('click', () => submitVendorReply('no'));
+
+      async function bootstrapFromApi() {
+        try {
+          const data = await api('/api/bootstrap');
+          setApiBadge(true, 'Live SQLite • MIDC Hingna');
+          applyServerState(data);
+          if (data.activeRequest && data.activeRequest.wave === 1 && data.activeRequest.status === 'broadcasting') {
+            startWaveSimulationLoop(data.activeRequest.id);
+          }
+          ensurePolling();
+        } catch (err) {
+          setApiBadge(false, 'API Offline • MIDC Hingna');
+          console.error('Bootstrap failed:', err);
+        }
+      }
+
+      updateCounterPreview();
+      bootstrapFromApi();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const bearing = document.getElementById('scroll-bearing');
+      if (!bearing) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let queued = false;
+      const updateBearing = () => {
+        queued = false;
+        if (reduceMotion.matches) { bearing.style.opacity = '0.18'; return; }
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const eased = progress * progress * (3 - 2 * progress);
+        const x = -Math.min(48, progress * 58);
+        const y = progress * Math.max(260, window.innerHeight * 0.78);
+        const scale = .68 + eased * 1.02;
+        const rotation = progress * 620;
+        bearing.style.setProperty('--bearing-x', `${x}vw`);
+        bearing.style.setProperty('--bearing-y', `${y}px`);
+        bearing.style.setProperty('--bearing-scale', scale.toFixed(3));
+        bearing.style.setProperty('--bearing-rotation', `${rotation}deg`);
+        bearing.style.opacity = String(.34 + Math.sin(progress * Math.PI) * .28);
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(updateBearing); } };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll, { passive:true });
+      reduceMotion.addEventListener?.('change', onScroll);
+      updateBearing();
+    })();
+  </script>
+
+<script src="/pf-jelly.js"></script>
+</body></html>
